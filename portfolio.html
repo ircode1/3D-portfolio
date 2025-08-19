@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Student Portfolio & CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif;}
+  body {background:#0f0f0f; color:white; scroll-behavior:smooth; overflow-x:hidden;}
+  a {text-decoration:none;}
+
+  /* --- BACKGROUND CANVAS --- */
+  #particles {position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1; background:#0f0f0f;}
+
+  header {height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;}
+  header img {
+    width:150px; height:150px; border-radius:50%; border:4px solid #00ffff;
+    animation: glowPulse 0.2s ease-in-out infinite;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00bfbf;
+    position: relative;
+  }
+  header h1 {font-size:3rem; margin:20px 0; animation: neonGlow 2.5s infinite alternate;}
+  header p {font-size:1.2rem; margin-bottom:20px;}
+  header a {display:inline-block; padding:10px 20px; background:#00ffff; color:black; font-weight:bold; border-radius:8px; transition:0.3s;}
+  header a:hover {background:#00bfbf;}
+
+  section {padding:30px 20px; display:flex; flex-direction:column; align-items:center; opacity:0; transform:translateY(30px); transition:opacity 0.8s ease, transform 0.8s ease;}
+  section.visible {opacity:1; transform:translateY(0);}
+  section h2 {font-size:2.5rem; margin-bottom:20px;}
+  section p {max-width:700px; text-align:center; line-height:1.6; font-size:1.1rem;}
+
+  /* --- About Me --- */
+  section.about img {
+    width: 500px;
+    height: 500px;
+    border-radius: 12px;
+    border: 4px solid #00ffff;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00bfbf, 0 0 60px #00ffff;
+    transition: transform 0.3s, box-shadow 0.6s;
+    animation: neonPulse 1.5s infinite alternate;
+  }
+  section.about img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #00ffff, 0 0 60px #00bfbf, 0 0 90px #00ffff;
+  }
+
+  /* --- Skills --- */
+  section.skills {background:#111;}
+  .skill-container {display:flex; flex-wrap:wrap; justify-content:center; gap:15px;}
+  .skill {padding:12px 20px; background:#222; border-radius:12px; transition:0.3s; cursor:pointer;}
+  .skill:hover {transform:translateY(-10px) scale(1.1); background:#00ffff; color:black;}
+
+  /* --- Projects --- */
+  section.projects {background:#0f0f0f;}
+  .projects-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; width:100%;}
+  .project {background:#222; padding:20px; border-radius:12px; transition: transform 0.3s, box-shadow 0.3s, background 0.3s; cursor:pointer;}
+  .project:hover {transform: translateY(-5px) scale(1.05); background:#00ffff; color:black; box-shadow:0 0 25px #00ffff, 0 0 50px #00bfbf;}
+  .project h3 {margin-bottom:10px; font-size:1.5rem;}
+  .project p {font-size:1rem; line-height:1.4;}
+
+  /* --- CV --- */
+  section.cv {background:#111;}
+  section.cv iframe {width:80%; height:500px; border:4px solid #00ffff; border-radius:12px; margin-bottom:20px;}
+  section.cv a {padding:10px 20px; background:#00ffff; color:black; font-weight:bold; border-radius:8px;}
+  section.cv a:hover {background:#00bfbf;}
+
+  /* --- Contact --- */
+  section.contact form {display:flex; flex-direction:column; gap:15px; width:100%; max-width:500px;}
+  section.contact form input, section.contact form textarea {padding:12px; border-radius:8px; border:none; font-size:1rem; color:black;}
+  section.contact form button {padding:12px; background:#00ffff; color:black; font-weight:bold; border:none; border-radius:8px; cursor:pointer;}
+  section.contact form button:hover {background:#00bfbf;}
+  .message {margin-top:15px; color:#00ff88;}
+
+  /* --- Social --- */
+  section.social {background:#111;}
+  .social-icons {display:flex; gap:25px; justify-content:center;}
+  .social-icons a img {width:40px; height:40px; filter:invert(100%); transition: transform 0.3s, filter 0.3s;}
+  .social-icons a:hover img {transform: scale(1.2); filter:invert(40%) sepia(100%) saturate(500%) hue-rotate(180deg);}
+
+  @media(max-width:600px){
+    header h1 {font-size:2rem;}
+    header p {font-size:1rem;}
+    section.cv iframe {width:100%; height:300px;}
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 20px #00ffff, 0 0 40px #00bfbf; }
+    50%     { box-shadow: 0 0 40px #00ffff, 0 0 80px #00bfbf; }
+  }
+  @keyframes neonGlow {
+    0%, 100% { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 40px #00bfbf; }
+    50% { text-shadow: 0 0 20px #00bfbf, 0 0 40px #00ffff, 0 0 80px #00ffff; }
+  }
+  @keyframes neonPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px #00ffff, 0 0 40px #00bfbf, 0 0 60px #00ffff;
+    }
+    50% {
+        box-shadow: 0 0 40px #00ffff, 0 0 80px #00bfbf, 0 0 100px #00ffff;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- PARTICLE BACKGROUND -->
+<canvas id="particles"></canvas>
+
+<!-- HERO -->
+<header>
+  <img src="anime.png" alt="Avatar" id="avatar">
+  <h1>Hi, I'm Juboraj Islam Ratul</h1>
+  <p>Student / Developer</p>
+</header>
+
+<!-- ABOUT -->
+<section class="about">
+  <img src="my.png" alt="Avatar">
+  <h2>About Me</h2>
+  <p>
+Technology has the power to turn ideas into reality, and I am driven to harness this potential through Python, web development, AI, and AR. I earned the 5-star Golden Badge in Python on HackerRank, completed the Google Generative AI Certificate, and gained physics knowledge through Alison. My leadership as school captain and prefect, along with mini-research programs, strengthened my communication, teamwork, and problem-solving abilities.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section class="skills">
+  <h2>Skills</h2>
+  <div class="skill-container">
+    <div class="skill">Python</div>
+    <div class="skill">C++</div>
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Git & GitHub</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects">
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <div class="project"><h3>AI-Powered Smart Chatbot</h3><p>Built an intelligent chatbot using Python, Tkinter, and voice recognition that can fetch news, tell jokes, translate text, send emails, and provide weather updates. Integrated advanced NLP techniques for better conversation handling.</p></div>
+    <div class="project"><h3>Scientific Calculator</h3><p>Developed a GUI-based calculator in Python that performs scientific, algebraic, and basic arithmetic operations. Added memory functions, history tracking, and error handling for user-friendly experience.</p></div>
+    <div class="project"><h3>Responsive Portfolio Website with Voice Command Chatbot</h3><p>Created a mobile-friendly, interactive portfolio using HTML, CSS, JavaScript, and animations. Integrated a voice-command AI chatbot to showcase real-time skills and projects.</p></div>
+    <div class="project"><h3>Text Analyzer Tool</h3><p>Python-based app that analyzes text input, counts vowels, words, checks for palindromes, and generates frequency statistics. Useful for writers and students for text evaluation.</p></div>
+    <div class="project"><h3>Voting Eligibility Checker</h3><p>Simple Python project using conditional statements to determine voting eligibility based on age input. Added error handling and user guidance messages.</p></div>
+    <div class="project"><h3>AI-Powered Resume Analyzer (New & Advanced)</h3><p>Developed a Python tool that analyzes resumes, scores them based on job requirements, and gives improvement suggestions. Integrated basic machine learning for skill matching.</p></div>
+    <div class="project"><h3>Augmented Reality (AR) Demo Project (New & Showcase)</h3><p>Built a prototype AR application using Python and AR frameworks to visualize 3D objects and interactive animations. Demonstrated creativity in combining AI and AR for educational purposes.</p></div>
+    <div class="project"><h3>Client-Focused Web Project for Fiverr/Gumroad (New & Freelance Highlight)</h3><p>Delivered a full-stack Python and JavaScript web project for a client, including interactive features, responsive design, and deployment. Received positive feedback for quality and usability.</p></div>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="cv">
+  <h2>My CV</h2>
+  <p>Click the button below to view or download my full CV:</p>
+  <a href="CV PDF.pdf" target="_blank">Download / View CV</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <h2>Contact Me</h2>
+  <form id="contactForm" onsubmit="openGmail(event)">
+    <input type="text" id="name" placeholder="Your Name" required />
+    <input type="email" id="email" placeholder="Your Email" required />
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <div class="message" id="msg"></div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social">
+  <h2>Connect with Me</h2>
+  <div class="social-icons">
+    <a href="https://github.com/ircode1" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub" /></a>
+    <a href="https://www.instagram.com/juborajislam" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" /></a>
+    <a href="https://www.facebook.com/juboraj.islam.624379" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" /></a>
+    <a href="https://linkedin.com/in/ratulusername" target="_blank"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" /></a>
+     <a href="https://www.hackerrank.com/ratulusername" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/hackerrank.svg" alt="HackerRank">
+    </a>
+
+  </div>
+</section>
+
+<script>
+  // Gmail open from form
+  function openGmail(event) {
+    event.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+    const gmailURL = `https://mail.google.com/mail/?view=cm&fs=1&to=ratuljuboraj@gmail.com&su=Message from ${encodeURIComponent(name)}&body=From: ${encodeURIComponent(email)}%0A%0A${encodeURIComponent(message)}`;
+    window.open(gmailURL, "_blank");
+    document.getElementById("msg").textContent = "Opening Gmail...";
+  }
+
+  // Scroll animations
+  const sections = document.querySelectorAll("section");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+      }
+    });
+  }, {threshold: 0.2});
+  sections.forEach(sec => observer.observe(sec));
+
+  // Particle background
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  class Particle {
+    constructor(){
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = (Math.random() - 0.5) * 1;
+      this.speedY = (Math.random() - 0.5) * 1;
+      this.color = `rgba(0,255,255,${Math.random()})`;
+    }
+    update(){
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+      if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+    draw(){
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+  }
+  function initParticles(){particles=[];for(let i=0;i<100;i++){particles.push(new Particle());}}
+  function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animateParticles);}
+  initParticles(); animateParticles();
+  window.addEventListener("resize", ()=>{canvas.width = window.innerWidth; canvas.height = window.innerHeight; initParticles();});
+
+  // --- Fast Random Floating Avatar ---
+  const avatar = document.getElementById('avatar');
+  let posX=0, posY=0, targetX=0, targetY=0;
+  function randomTarget(){
+    targetX = (Math.random()-0.5)*60;
+    targetY = (Math.random()-0.5)*60;
+  }
+  randomTarget();
+  setInterval(randomTarget, 1500);
+  function animateAvatar(){
+    posX += (targetX - posX)*0.15;
+    posY += (targetY - posY)*0.15;
+    avatar.style.transform = `translate(${posX}px, ${posY}px)`;
+    requestAnimationFrame(animateAvatar);
+  }
+  animateAvatar();
+</script>
+</body>
+</html>
